@@ -101,6 +101,25 @@ export const teachers = [
     experience: "四年以上英文教學經驗",
     knowsAbout: ["國小英文", "國中英文", "會考閱讀解題", "英語補救教學"],
   },
+  {
+    slug: "lin-kai-lun",
+    name: "林楷倫",
+    subject: "國文",
+    jobTitle: "國文教師",
+    grades: "國小、國中、高中",
+    tags: ["國小國文", "國中國文", "高中國文"],
+    image: "/teacher-lin-kai-lun.jpg",
+    philosophy:
+      "先從熟悉的詞語找線索，再把字義放回句中；希望學生遇見陌生篇章時，能帶著「我可以試試看」的信心讀下去",
+    bio: "林老師專注國中與高中國文教學，也協助國小基礎面對學生初讀文言文時的生疏與畏怯，她喜歡陪學生放慢腳步、一個字一個字試著翻，先從自己會用的詞語尋找線索，再把字義放回句中，讓原本陌生的古文漸漸讀得親切",
+    teachingHighlights: [
+      "從熟悉的詞語入手，逐字讀懂文言",
+      "循著字句提問，讓閱讀感受有憑有據",
+      "統整會考與學測重點，從錯題找回思路",
+    ],
+    experience: "五年國文教學經驗",
+    knowsAbout: ["國小國文", "國中國文", "高中國文", "文言文閱讀"],
+  },
 ] as const satisfies readonly Teacher[];
 
 export function getTeacherBySlug(slug: string): Teacher | undefined {

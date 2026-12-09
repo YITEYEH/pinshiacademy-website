@@ -80,6 +80,16 @@ export const teachersFacultyCards = [
       "適合國小、國中英文基礎待加強，或希望系統準備會考閱讀與解題的學生",
     profileCta: "認識老師",
   },
+  {
+    slug: "lin-kai-lun",
+    featureTags: ["文言逐字", "字句提問", "考題統整"] as const,
+    statement:
+      "陌生的古文不必硬背注釋，我更希望學生先從熟悉的詞語找線索，再敢自己試著翻",
+    body: "課堂上會陪學生放慢腳步讀文言，從熟悉成語與詞語切入字義，再循著字句提問與錯題檢討，幫助學生把會考、學測的閱讀思路建立起來",
+    suitableFor:
+      "適合國小到高中國文，尤其文言文讀起來生疏、希望建立閱讀信心的學生",
+    profileCta: "認識老師",
+  },
 ] as const;
 
 export const teachersSelection = {

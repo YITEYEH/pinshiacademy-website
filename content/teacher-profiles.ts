@@ -545,11 +545,141 @@ const liZiYingProfile: TeacherProfileContent = {
   },
 };
 
+const linKaiLunProfile: TeacherProfileContent = {
+  slug: "lin-kai-lun",
+  experienceHighlights: [
+    "五年國文教學經驗",
+    "國中國文 3 年",
+    "高中國文 2 年",
+  ],
+  aboutParagraphs: [
+    "林楷倫老師專注國中與高中國文教學，也協助國小基礎面對學生初讀文言文時的生疏與畏怯，她喜歡陪學生放慢腳步，一個字一個字試著翻",
+    "課堂上常從學生熟悉的成語與詞語切入字義，再把理解放回句中；她珍惜學生試著用自己的話譯出古文的時刻，即使初次翻得生澀，也願意先聽學生為什麼這樣想，再循著上下文一起斟酌",
+  ],
+  teachingFeatures: [
+    {
+      title: "從熟悉的詞語入手",
+      description:
+        "遇到陌生古文，先從學生會用的詞語找線索，再把字義放回原句，逐字讀懂文言",
+    },
+    {
+      title: "循著字句提問",
+      description:
+        "鼓勵學生先說出感受，再回到文中找動詞、景物等線索，讓閱讀理解有憑有據",
+    },
+    {
+      title: "會考與學測統整",
+      description:
+        "依國中會考與高中學測需求，整理常見字義、閱讀題型與易混淆選項",
+    },
+    {
+      title: "從錯題找回思路",
+      description:
+        "檢討時請學生說說當初為什麼這樣選，再一起找出漏讀的字詞或轉折",
+    },
+    {
+      title: "放慢腳步讀文言",
+      description:
+        "不急著一次塞進注釋，陪學生把生澀的篇章讀得更親切、更有信心",
+    },
+    {
+      title: "用自己的話說清楚",
+      description:
+        "練習把字義與文意用自己的話表達，建立「我可以試試看」的閱讀態度",
+    },
+  ],
+  suitableStudents: [
+    "國小國文基礎建立",
+    "國中國文段考準備",
+    "國中會考國文準備",
+    "高中國文段考準備",
+    "學測國文準備",
+    "文言文讀起來生疏、容易畏怯的學生",
+    "希望釐清常見字義與閱讀題型的學生",
+    "想從錯題找回解題思路的學生",
+  ],
+  courseFormats: [
+    {
+      title: "一對一課程",
+      description:
+        "針對個別文言與閱讀弱點深度指導，依學習節奏彈性調整進度與練習內容",
+      suitableFor: "適合：需個別加強、希望釐清字義與文意的學生",
+    },
+    {
+      title: "小班互動課程",
+      description:
+        "在討論與提問中練習理解與表達，兼顧互動感與個別關注",
+      suitableFor: "適合：喜歡同儕互動、希望穩定學習節奏的學生",
+    },
+    {
+      title: "預錄課程",
+      description:
+        "可反覆複習字義與閱讀重點，適合需要多次觀看的學習內容",
+      suitableFor: "適合：時間較難固定、想自主複習的學生",
+    },
+  ],
+  teachingProcess: [
+    {
+      title: "預約諮詢",
+      description: "透過 LINE 預約，初步了解學習需求與目標",
+    },
+    {
+      title: "學習狀況了解",
+      description: "了解目前程度、文言與閱讀困難點，找出適合的起點",
+    },
+    {
+      title: "安排適合課程",
+      description: "依程度與目標，建議一對一、小班或預錄課程",
+    },
+    {
+      title: "正式上課",
+      description: "從熟悉詞語切入字義，再搭配提問與練習鞏固理解",
+    },
+    {
+      title: "定期追蹤學習成效",
+      description: "持續檢視進步狀況，調整說明重點與複習策略",
+    },
+  ],
+  faq: [
+    {
+      question: "文言文很差可以上課嗎？",
+      answer:
+        "可以林老師會先從學生熟悉的詞語與成語切入，陪學生一個字一個字試著翻，不需要擔心一開始就跟不上",
+    },
+    {
+      question: "上課適合哪個年級？",
+      answer:
+        "林老師可帶國小、國中與高中國文會依年級調整內容，國中可對齊會考、高中可對齊學測閱讀與字義需求",
+    },
+    {
+      question: "一對一和小班課程怎麼選？",
+      answer:
+        "若需要較高頻率的個別指導與彈性進度，建議選擇一對一；若希望在互動中練習並維持穩定節奏，小班課程會更適合",
+    },
+    {
+      question: "上課會有教材或作業嗎？",
+      answer:
+        "會依學習目標安排練習內容，並在課後提供適量複習與作業，幫助鞏固課堂所學",
+    },
+    {
+      question: "可以先預約諮詢再決定嗎？",
+      answer:
+        "當然可以歡迎先預約學習評估，我們會依孩子的狀況說明適合的課程方向，再決定是否開始上課",
+    },
+  ],
+  footerCta: {
+    title: "想幫孩子把國文讀得更親切、也更有信心嗎？",
+    description:
+      "立即預約學習評估，讓品識學苑協助你安排最適合的課程",
+  },
+};
+
 const teacherProfiles: Record<string, TeacherProfileContent> = {
   "yeh-yide": yehYideProfile,
   "HSU-Hsi": xuXiProfile,
   "tseng-hsiao-chu": tsengHsiaoChuProfile,
   "li-zi-ying": liZiYingProfile,
+  "lin-kai-lun": linKaiLunProfile,
 };
 
 export function getTeacherProfile(slug: string): TeacherProfileContent | undefined {

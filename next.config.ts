@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
         "/teacher-xu-xi.jpg",
         "/teacher-tseng-hsiao-chu.jpg",
         "/teacher-li-zi-ying.jpg",
+        "/teacher-lin-kai-lun.jpg",
         "/teacher-jiang-jiqin.jpg",
       ].map((source) => ({
         source,
