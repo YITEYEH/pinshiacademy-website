@@ -547,13 +547,9 @@ const liZiYingProfile: TeacherProfileContent = {
 
 const linKaiLunProfile: TeacherProfileContent = {
   slug: "lin-kai-lun",
-  experienceHighlights: [
-    "五年國文教學經驗",
-    "國中國文 3 年",
-    "高中國文 2 年",
-  ],
+  experienceHighlights: ["五年國文教學經驗"],
   aboutParagraphs: [
-    "林楷倫老師專注國中與高中國文教學，也協助國小基礎面對學生初讀文言文時的生疏與畏怯，她喜歡陪學生放慢腳步，一個字一個字試著翻",
+    "林楷倫老師專注國中與高中國文教學，面對學生初讀文言文時的生疏與畏怯，她喜歡陪學生放慢腳步，一個字一個字試著翻",
     "課堂上常從學生熟悉的成語與詞語切入字義，再把理解放回句中；她珍惜學生試著用自己的話譯出古文的時刻，即使初次翻得生澀，也願意先聽學生為什麼這樣想，再循著上下文一起斟酌",
   ],
   teachingFeatures: [
@@ -589,7 +585,6 @@ const linKaiLunProfile: TeacherProfileContent = {
     },
   ],
   suitableStudents: [
-    "國小國文基礎建立",
     "國中國文段考準備",
     "國中會考國文準備",
     "高中國文段考準備",
@@ -649,7 +644,7 @@ const linKaiLunProfile: TeacherProfileContent = {
     {
       question: "上課適合哪個年級？",
       answer:
-        "國小、國中、高中都可以，內容會依年級調整；國中會對齊會考常見字義與閱讀，高中則對齊學測題型與易混淆選項",
+        "國中、高中都可以，內容會依年級調整；國中會對齊會考常見字義與閱讀，高中則對齊學測題型與易混淆選項",
     },
     {
       question: "一對一和小班課程怎麼選？",
