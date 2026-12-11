@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink, BookOpen, Lightbulb, Target, GraduationCap } from "lucide-react";
 import { BlogPagination } from "@/components/blog/BlogPagination";
+import { BlogSearchForm } from "@/components/blog/BlogSearchForm";
 import { GooglePreferredSourceCta } from "@/components/GooglePreferredSourceCta";
 import { getAllPosts } from "@/content/content-api/posts";
+import { buildBlogIndexHref, matchesBlogQuery } from "@/lib/blog-index-url";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBlogIndexJsonLd } from "@/lib/blog-index-schema";
 import { SITE } from "@/lib/site";
@@ -74,6 +76,7 @@ export async function generateMetadata({
   const hasFilter =
     (typeof sp.category === "string" && sp.category.length > 0) ||
     (typeof sp.tag === "string" && sp.tag.length > 0) ||
+    (typeof sp.q === "string" && sp.q.trim().length > 0) ||
     (Number.isFinite(pageNum) && pageNum > 1);
 
   const base = buildPageMetadata({
@@ -103,10 +106,13 @@ export default async function BlogIndexPage({
   const sp = (await searchParams) ?? {};
   const selectedCategoryRaw = sp.category;
   const selectedTagRaw = sp.tag;
+  const selectedQueryRaw = sp.q;
   const selectedCategory =
     typeof selectedCategoryRaw === "string" ? selectedCategoryRaw : undefined;
   const selectedTag =
     typeof selectedTagRaw === "string" ? selectedTagRaw : undefined;
+  const selectedQuery =
+    typeof selectedQueryRaw === "string" ? selectedQueryRaw.trim() : "";
   const pageRaw = sp.page;
   const requestedPage = Math.max(
     1,
@@ -120,6 +126,7 @@ export default async function BlogIndexPage({
       return false;
     if (selectedTag && !(p.frontmatter.tags ?? []).includes(selectedTag))
       return false;
+    if (selectedQuery && !matchesBlogQuery(p, selectedQuery)) return false;
     return true;
   });
 
@@ -155,7 +162,7 @@ export default async function BlogIndexPage({
     .sort((a, b) => b.count - a.count);
 
   const blogJsonLd =
-    selectedCategory || selectedTag || currentPage > 1
+    selectedCategory || selectedTag || selectedQuery || currentPage > 1
       ? null
       : buildBlogIndexJsonLd(posts);
 
@@ -189,7 +196,7 @@ export default async function BlogIndexPage({
                 <h2 className="font-semibold text-foreground mb-4">分類</h2>
                 <div className="space-y-2">
                   <Link
-                    href="/blog"
+                    href={buildBlogIndexHref({ q: selectedQuery || undefined })}
                     className={`w-full text-left px-4 py-2 rounded-lg flex items-center justify-between transition-colors ${
                       !selectedCategory && !selectedTag
                         ? "bg-white border border-border"
@@ -204,7 +211,10 @@ export default async function BlogIndexPage({
                   {categories.map((category) => (
                     <Link
                       key={category.name}
-                      href={`/blog?category=${encodeURIComponent(category.name)}`}
+                      href={buildBlogIndexHref({
+                        category: category.name,
+                        q: selectedQuery || undefined,
+                      })}
                       className={`w-full text-left px-4 py-2 rounded-lg flex items-center justify-between transition-colors ${
                         selectedCategory === category.name
                           ? "bg-white border border-border"
@@ -228,7 +238,10 @@ export default async function BlogIndexPage({
                       {tags.slice(0, 30).map((tag) => (
                         <Link
                           key={tag.name}
-                          href={`/blog?tag=${encodeURIComponent(tag.name)}`}
+                          href={buildBlogIndexHref({
+                            tag: tag.name,
+                            q: selectedQuery || undefined,
+                          })}
                           className={`text-xs px-3 py-1 rounded-full border transition-colors ${
                             selectedTag === tag.name
                               ? "bg-white border-border text-foreground"
@@ -248,6 +261,53 @@ export default async function BlogIndexPage({
             </div>
 
             <div className="lg:col-span-3">
+              <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <BlogSearchForm
+                  initialQuery={selectedQuery}
+                  category={selectedCategory}
+                  tag={selectedTag}
+                  className="w-full sm:max-w-sm"
+                />
+                {(selectedQuery || selectedCategory || selectedTag) && (
+                  <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground sm:justify-end">
+                    <span>
+                      共 {filteredPosts.length} 篇
+                      {selectedQuery ? (
+                        <>
+                          （「
+                          <span className="font-medium text-foreground">
+                            {selectedQuery}
+                          </span>
+                          」）
+                        </>
+                      ) : null}
+                    </span>
+                    <Link
+                      href="/blog"
+                      className="font-medium text-primary hover:underline"
+                    >
+                      清除篩選
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {paginatedPosts.length === 0 ? (
+                <div className="rounded-xl border border-border bg-[#f7f9f7] px-6 py-14 text-center">
+                  <p className="text-base font-medium text-foreground">
+                    找不到符合的文章
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    可換個關鍵字，或先瀏覽分類／標籤
+                  </p>
+                  <Link
+                    href="/blog"
+                    className="mt-5 inline-flex text-sm font-medium text-primary hover:underline"
+                  >
+                    回到全部文章
+                  </Link>
+                </div>
+              ) : (
               <div className="grid md:grid-cols-2 gap-6">
                 {paginatedPosts.map((post) => {
                   const Icon =
@@ -334,11 +394,13 @@ export default async function BlogIndexPage({
                   );
                 })}
               </div>
+              )}
               <BlogPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 category={selectedCategory}
                 tag={selectedTag}
+                q={selectedQuery || undefined}
               />
             </div>
           </div>

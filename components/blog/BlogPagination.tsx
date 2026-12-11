@@ -12,6 +12,7 @@ type BlogPaginationProps = {
   totalPages: number;
   category?: string;
   tag?: string;
+  q?: string;
 };
 
 function getPageNumbers(current: number, total: number) {
@@ -41,6 +42,7 @@ export function BlogPagination({
   totalPages,
   category,
   tag,
+  q,
 }: BlogPaginationProps) {
   const router = useRouter();
   const [pageInput, setPageInput] = useState(String(currentPage));
@@ -53,7 +55,7 @@ export function BlogPagination({
 
   const pages = getPageNumbers(currentPage, totalPages);
   const hrefFor = (page: number) =>
-    buildBlogIndexHref({ category, tag, page });
+    buildBlogIndexHref({ category, tag, q, page });
 
   const goToPage = (raw: string) => {
     const parsed = parseInt(raw, 10);
