@@ -56,3 +56,118 @@ export function trackInternalNavClick(label: string, href: string) {
     link_url: href,
   });
 }
+
+type AdvisorAbParams = {
+  pagePath: string;
+  abVariant?: string;
+  experiment?: string;
+};
+
+/** PinShi AI Advisor（不下送個資／摘要全文／攻擊原文） */
+export function trackAdvisorOpen({
+  pagePath,
+  abVariant,
+  experiment,
+}: AdvisorAbParams) {
+  trackEvent("advisor_open", {
+    page_path: pagePath,
+    ...(abVariant ? { ab_variant: abVariant } : {}),
+    ...(experiment ? { experiment_id: experiment } : {}),
+  });
+}
+
+export function trackAdvisorFabImpression({
+  pagePath,
+  abVariant,
+  experiment,
+}: AdvisorAbParams) {
+  trackEvent("advisor_fab_impression", {
+    page_path: pagePath,
+    ...(abVariant ? { ab_variant: abVariant } : {}),
+    ...(experiment ? { experiment_id: experiment } : {}),
+  });
+}
+
+export function trackAdvisorMessageSend({
+  pagePath,
+  abVariant,
+  experiment,
+}: AdvisorAbParams) {
+  trackEvent("advisor_message_send", {
+    page_path: pagePath,
+    ...(abVariant ? { ab_variant: abVariant } : {}),
+    ...(experiment ? { experiment_id: experiment } : {}),
+  });
+}
+
+export function trackAdvisorQuickReply(
+  label: string,
+  { pagePath, abVariant, experiment }: AdvisorAbParams,
+) {
+  trackEvent("advisor_quick_reply", {
+    cta_location: label,
+    page_path: pagePath,
+    ...(abVariant ? { ab_variant: abVariant } : {}),
+    ...(experiment ? { experiment_id: experiment } : {}),
+  });
+}
+
+export function trackAdvisorHandoffConsent({
+  pagePath,
+  abVariant,
+  experiment,
+}: AdvisorAbParams) {
+  trackEvent("advisor_handoff_consent", {
+    page_path: pagePath,
+    ...(abVariant ? { ab_variant: abVariant } : {}),
+    ...(experiment ? { experiment_id: experiment } : {}),
+  });
+}
+
+export function trackAdvisorLineRedirect({
+  pagePath,
+  abVariant,
+  experiment,
+}: AdvisorAbParams) {
+  trackEvent("advisor_line_redirect", {
+    page_path: pagePath,
+    cta_location: "advisor_handoff",
+    ...(abVariant ? { ab_variant: abVariant } : {}),
+    ...(experiment ? { experiment_id: experiment } : {}),
+  });
+}
+
+export function trackAdvisorError(
+  code: string,
+  { pagePath, abVariant, experiment }: AdvisorAbParams,
+) {
+  trackEvent("advisor_error", {
+    error_code: code,
+    page_path: pagePath,
+    ...(abVariant ? { ab_variant: abVariant } : {}),
+    ...(experiment ? { experiment_id: experiment } : {}),
+  });
+}
+
+/** 僅代碼；禁止帶 visitor message */
+export function trackAdvisorSecurity(params: {
+  pagePath: string;
+  kind: string;
+  reason: string;
+  answerId?: string;
+  abVariant?: string;
+  experiment?: string;
+  signalCount?: number;
+}) {
+  trackEvent("advisor_security", {
+    page_path: params.pagePath,
+    security_kind: params.kind,
+    security_reason: params.reason,
+    ...(params.answerId ? { answer_id: params.answerId } : {}),
+    ...(params.abVariant ? { ab_variant: params.abVariant } : {}),
+    ...(params.experiment ? { experiment_id: params.experiment } : {}),
+    ...(typeof params.signalCount === "number"
+      ? { signal_count: params.signalCount }
+      : {}),
+  });
+}

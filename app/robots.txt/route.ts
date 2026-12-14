@@ -18,6 +18,7 @@ User-agent: *
 Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 Disallow: /api/
+Disallow: /admin/
 
 # Prefer AI search / assistant crawlers to read public pages + llms.txt
 User-agent: GPTBot
