@@ -53,6 +53,7 @@ import {
   getTurnstileSiteKey,
   isAdvisorEnabledClient,
 } from "@/lib/advisor/public-env";
+import { LINE_LINKS, resolveLineHrefForDevice } from "@/lib/line-links";
 
 type ChatMessage = {
   id: string;
@@ -313,17 +314,23 @@ function AdvisorWidgetInner({ pathname }: { pathname: string }) {
         message?: string;
         error?: string;
       };
-      if (!res.ok || !data.lineHref || !data.consultId) {
+      // 摘要儲存失敗也不擋 LINE：仍導向可信官方帳號
+      const href =
+        data.lineHref || resolveLineHrefForDevice(LINE_LINKS.consult);
+      if (data.consultId) setConsultId(data.consultId);
+      if (!res.ok) {
         trackAdvisorError(data.error || "handoff_failed", abParams);
-        setHandoffError(data.message || "暫時無法開啟 LINE，請稍後再試");
-        return;
       }
-      setConsultId(data.consultId);
       trackAdvisorLineRedirect(abParams);
-      window.open(data.lineHref, "_blank", "noopener,noreferrer");
+      window.open(href, "_blank", "noopener,noreferrer");
     } catch {
       trackAdvisorError("handoff_network", abParams);
-      setHandoffError("網路異常，請稍後再試");
+      trackAdvisorLineRedirect(abParams);
+      window.open(
+        resolveLineHrefForDevice(LINE_LINKS.consult),
+        "_blank",
+        "noopener,noreferrer",
+      );
     } finally {
       setHandoffBusy(false);
     }
@@ -641,17 +648,30 @@ function AdvisorWidgetInner({ pathname }: { pathname: string }) {
 
               {!showHandoff ? (
                 <div className="mt-2.5">
-                  <button
-                    type="button"
-                    onClick={openHandoff}
+                  <a
+                    href={LINE_LINKS.consult}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      trackAdvisorLineRedirect(abParams);
+                    }}
                     className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-[#06C755] text-[13px] font-medium text-white transition hover:bg-[#05b34c]"
                   >
                     <LineIcon className="h-4 w-4" />
                     {ADVISOR_LINE_BUTTON}
-                  </button>
+                  </a>
                   <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
                     {ADVISOR_LINE_HINT}
                   </p>
+                  {messages.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={openHandoff}
+                      className="mt-1.5 w-full text-center text-[11px] text-muted-foreground underline-offset-2 hover:underline"
+                    >
+                      想一併提供諮詢摘要再加入
+                    </button>
+                  ) : null}
                 </div>
               ) : null}
             </div>
